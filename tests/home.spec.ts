@@ -66,12 +66,16 @@ test('guest menu keeps its public treatment on sign-in and legal navigation', as
 
 test('home theme follows a session refresh and keeps the approved branding', async ({ page }) => {
 	let signedIn = false;
-	await page.route('**/api/auth/session', route => route.fulfill({
-		json: signedIn ? {
-			user: { name: 'Theme Test', email: 'theme@example.test' },
-			expires: '2099-01-01T00:00:00.000Z',
-		} : null,
-	}));
+	await page.route('**/api/auth/session', (route) =>
+		route.fulfill({
+			json: signedIn
+				? {
+						user: { name: 'Theme Test', email: 'theme@example.test' },
+						expires: '2099-01-01T00:00:00.000Z',
+					}
+				: {},
+		}),
+	);
 	await page.goto('/');
 	await expect(page.locator('.site-appbar img')).toHaveAttribute('src', /logo-face\.png/);
 	const refreshSession = () => page.evaluate(() => window.dispatchEvent(new StorageEvent('storage', {
