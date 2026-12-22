@@ -146,6 +146,8 @@ for (const name of ['RecipeCard', 'HomeButton', 'RecipeNotFound', 'EditRecipeBut
 	mock.module(`../../components/${name}.jsx`, { defaultExport: name });
 }
 mock.module('../../components/RecipeSharing.tsx', { defaultExport: 'RecipeSharing' });
+mock.module('../../components/ExportPDFButton.tsx', { defaultExport: 'ExportPDFButton' });
+mock.module('../../components/PrintButton.tsx', { defaultExport: 'PrintButton' });
 mock.module('@mui/material', { namedExports: { Box: 'Box', Typography: 'Typography', Container: 'Container' } });
 // tsx uses the classic JSX runtime for this project's jsx: preserve setting.
 Object.assign(globalThis, { React });
@@ -254,7 +256,7 @@ test('revoke is owner-scoped/idempotent and removes detail, bookmark and shared-
 
 test('owner can view recipe and keeps edit/delete controls', async () => {
 	const tree = elements(await render());
-	for (const type of ['RecipeCard', 'EditRecipeButton', 'DeleteRecipeButton', 'RecipeSharing']) {
+	for (const type of ['RecipeCard', 'EditRecipeButton', 'DeleteRecipeButton', 'RecipeSharing', 'ExportPDFButton', 'PrintButton']) {
 		assert.ok(tree.some(element => element.type === type));
 	}
 	assert.deepEqual(queries, [{ _id: recipeId, $or: [{ user: ownerId }, { sharedWith: ownerId }] }]);
@@ -287,7 +289,7 @@ test('shared user can read without edit/delete controls or sharing data', async 
 	viewer = { id: sharedId };
 	const tree = elements(await render());
 	assert.ok(tree.some(e => e.type === 'RecipeCard'));
-	assert.ok(!tree.some(e => ['EditRecipeButton', 'DeleteRecipeButton', 'RecipeSharing'].includes(String(e.type))));
+	assert.ok(!tree.some(e => ['EditRecipeButton', 'DeleteRecipeButton', 'RecipeSharing', 'ExportPDFButton', 'PrintButton'].includes(String(e.type))));
 	assert.ok(!JSON.stringify(tree).includes('sharedWith'));
 });
 test('legacy recipe without sharedWith is owner-only', async () => {

@@ -1,13 +1,16 @@
 import BookmarkButton from '@/components/BookmarkButton';
 import DeleteRecipeButton from '@/components/DeleteRecipeButton';
 import EditRecipeButton from '@/components/EditRecipeButton';
+import ExportPDFButton from '@/components/ExportPDFButton';
 import HomeButton from '@/components/HomeButton';
+import PrintButton from '@/components/PrintButton';
 import RecipeCard from '@/components/RecipeCard';
 import RecipeNotFound from '@/components/RecipeNotFound';
 import RecipeSharing from '@/components/RecipeSharing';
 import { convertToSerializeableObject } from '@/utils/convertToObject';
 import { getSessionUser } from '@/utils/getSessionUser';
 import { getRecipeForViewer } from '@/utils/recipeAccess';
+import { getRecipeExportContent } from '@/utils/recipeExport';
 import { Box, Container, Typography } from '@mui/material';
 
 export const metadata = {
@@ -74,6 +77,8 @@ export default async function RecipeDetailPage({ params }) {
 		return <RecipeNotFound />;
 	}
 
+	const exportContent = getRecipeExportContent(serializedRecipe);
+
 	return (
 		<Container maxWidth='lg' disableGutters>
 			{/* Recipe Name */}
@@ -99,6 +104,7 @@ export default async function RecipeDetailPage({ params }) {
 
 			{isOwner && (
 				<Box
+					className='no-print'
 					sx={{
 						display: {
 							xs: 'block',
@@ -142,6 +148,8 @@ export default async function RecipeDetailPage({ params }) {
 							recipeId={serializedRecipe._id}
 							appearance='detail'
 						/>
+						<ExportPDFButton {...exportContent} appearance='detail' />
+						<PrintButton appearance='detail' />
 						<DeleteRecipeButton
 							recipeId={serializedRecipe._id}
 							appearance='detail'

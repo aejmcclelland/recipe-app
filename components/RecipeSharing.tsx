@@ -21,7 +21,7 @@ function message(result: SharingResult): string {
 	}
 }
 
-export default function RecipeSharing({ recipeId }: { recipeId: string }) {
+export default function RecipeSharing({ recipeId }: Readonly<{ recipeId: string }>) {
 	const [open, setOpen] = useState(false);
 	const [email, setEmail] = useState('');
 	const [recipients, setRecipients] = useState<SharingRecipient[] | null>(null);

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { collectBrowserErrors } from './helpers/browserErrors';
 
 // Use the existing authenticated-home fixture pattern to exercise the actual
@@ -79,10 +79,39 @@ test('owner content, formatting and action hierarchy are preserved', async ({ pa
 	await expect(page.getByRole('button', { name: 'Manage sharing', exact: true })).toHaveClass(/MuiButton-outlined/);
 });
 
+test('detail toolbar downloads the complete recipe PDF and prints without navigation controls', async ({ page }) => {
+	await page.goto(detailPath, { waitUntil: 'domcontentloaded' });
+	const pdfButton = page.getByRole('button', { name: 'Export PDF', exact: true });
+	const printButton = page.getByRole('button', { name: 'Print', exact: true });
+	await expect(pdfButton).toBeVisible();
+	await expect(printButton).toBeVisible();
+	const pendingDownload = page.waitForEvent('download');
+	await pdfButton.click();
+	const download = await pendingDownload;
+	expect(download.suggestedFilename()).toBe('Weeknight_pesto_pasta.pdf');
+	const downloadedPath = await download.path();
+	expect(downloadedPath).not.toBeNull();
+	const pdf = await readFile(downloadedPath!, 'latin1');
+	expect(pdf.startsWith('%PDF-')).toBe(true);
+	for (const content of ['Weeknight pesto pasta', '200 g pasta', '1 1/2 tablespoons olive oil', 'Serve immediately with extra parmesan at the table.']) {
+		expect(pdf).toContain(content);
+	}
+	await page.evaluate(() => { window.print = () => { document.documentElement.dataset.printed = 'yes'; }; });
+	await printButton.click();
+	await expect(page.locator('html')).toHaveAttribute('data-printed', 'yes');
+	await page.emulateMedia({ media: 'print' });
+	await expect(pdfButton).toBeHidden();
+	await expect(printButton).toBeHidden();
+	await expect(page.locator('.site-appbar')).toBeHidden();
+	await expect(page.locator('.site-footer')).toBeHidden();
+	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Ingredients:' })).toBeVisible();
+});
+
 test('shared recipient retains recipe content and no owner action row', async ({ page }) => {
 	await page.goto(`${detailPath}?scenario=shared`, { waitUntil: 'domcontentloaded' });
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-	for (const name of ['Add Bookmark', 'Manage sharing', 'Edit Recipe', 'Delete Recipe', 'Back to Home']) {
+	for (const name of ['Add Bookmark', 'Manage sharing', 'Edit Recipe', 'Delete Recipe', 'Export PDF', 'Print', 'Back to Home']) {
 		await expect(page.getByRole('button', { name, exact: true })).toHaveCount(0);
 	}
 });

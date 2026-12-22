@@ -1,0 +1,20 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index c55fb099d336a6ce734af89296e6e9538ceafb7b..2a5457b50d058a4a06500f46c6af607bf28b4788 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -6,3 +6,5 @@ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
+ //# sourceMappingURL=index.d.ts.map
++// Compatibility for cheerio-select 2 and css-select 5.
++export { isTag, isCDATA, isText, isComment, isDocument, hasChildren } from "domhandler";
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..10ca464f07e7e98738c8945b64b242b4237f02db 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -6,3 +6,5 @@ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
+ //# sourceMappingURL=index.js.map
++// Compatibility for cheerio-select 2 and css-select 5.
++export { isTag, isCDATA, isText, isComment, isDocument, hasChildren } from "domhandler";

@@ -2,21 +2,21 @@
 
 import React from 'react';
 import { IconButton, Tooltip } from '@mui/material';
+import PrintOutlinedIcon from '@mui/icons-material/PrintOutlined';
+import FloatingIconButton from './FloatingIconButton';
 
 interface PrintButtonProps {
-	icon: React.ReactNode;
+	icon?: React.ReactNode;
+	appearance?: 'default' | 'detail';
 }
 
-const PrintButton: React.FC<PrintButtonProps> = ({ icon }) => {
-	const handlePrint = () => {
-		window.print(); // This opens the system print dialog
-	};
+export default function PrintButton({ icon = <PrintOutlinedIcon />, appearance = 'default' }: PrintButtonProps) {
+	const handlePrint = () => window.print();
 
-	return (
-		<Tooltip title='Print'>
-			<IconButton onClick={handlePrint}>{icon}</IconButton>
-		</Tooltip>
-	);
-};
+	if (appearance === 'detail') {
+		return <FloatingIconButton onClick={handlePrint} icon={icon} tooltip='Print'
+			appearance='detail' actionKind='navigation' />;
+	}
 
-export default PrintButton;
+	return <Tooltip title='Print'><IconButton aria-label='Print' onClick={handlePrint}>{icon}</IconButton></Tooltip>;
+}
