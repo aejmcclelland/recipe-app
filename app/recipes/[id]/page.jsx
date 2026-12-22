@@ -114,7 +114,7 @@ export default async function RecipeDetailPage({ params }) {
 							xs: '1fr 1fr',
 							sm: 'none',
 						},
-						justifyContent: 'flex-start',
+						justifyContent: 'center',
 						alignItems: 'center',
 						flexWrap: {
 							sm: 'wrap',
@@ -126,7 +126,12 @@ export default async function RecipeDetailPage({ params }) {
 						gap: 1.5,
 						paddingBottom: 2,
 					}}>
-					<Box sx={{ mb: { xs: 1.5, sm: 0 } }}>
+					<Box
+						sx={{
+							display: 'flex',
+							justifyContent: 'center',
+							mb: { xs: 1.5, sm: 0 },
+						}}>
 						<BookmarkButton recipe={serializedRecipe} appearance='detail' />
 					</Box>
 					<Box
@@ -138,10 +143,10 @@ export default async function RecipeDetailPage({ params }) {
 							gridTemplateColumns: {
 								xs: '1fr 1fr',
 							},
+							justifyContent: 'center',
+							alignItems: 'center',
 							gap: 1.5,
-							flexWrap: {
-								sm: 'wrap',
-							},
+							flexWrap: 'wrap',
 						}}>
 						<RecipeSharing recipeId={serializedRecipe._id} />
 						<EditRecipeButton
