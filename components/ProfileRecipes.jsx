@@ -2,10 +2,9 @@
 
 import { Box, Container, Button, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Grid';
-import Image from 'next/image';
+import RecipeImage from './RecipeImage';
 import Link from 'next/link';
 import deleteRecipe from '@/app/actions/deleteRecipe';
-import { getRecipeImageSrc } from '@/utils/recipeImage';
 
 function ProfileRecipes({ recipes }) {
     const handleDelete = async (recipeId) => {
@@ -24,8 +23,8 @@ function ProfileRecipes({ recipes }) {
                     {recipes.map((recipe) => (
                         <Grid size={{ xs: 12, sm: 6, md: 4 }} key={recipe._id}>
                             <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 2, p: 2 }}>
-                                <Image
-                                    src={getRecipeImageSrc(recipe.image)}
+                                <RecipeImage
+                                    src={recipe.image}
                                     alt={recipe.name}
                                     width={300}
                                     height={187}

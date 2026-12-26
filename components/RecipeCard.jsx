@@ -2,11 +2,10 @@
 'use client';
 
 import { Typography, Box } from '@mui/material';
-import Image from 'next/image';
+import RecipeImage from './RecipeImage';
 import PropTypes from 'prop-types';
 import { pluraliseUnit } from '@/utils/pluraliseUnit';
 import { formatQuantity } from '@/utils/formatQuantity';
-import { getRecipeImageSrc } from '@/utils/recipeImage';
 
 function normaliseStepText(value) {
 	if (typeof value === 'string') {
@@ -95,8 +94,8 @@ export default function RecipeCard({ recipe }) {
 							overflow: 'hidden',
 							bgcolor: 'background.paper',
 						}}>
-						<Image
-							src={getRecipeImageSrc(recipe.image)}
+						<RecipeImage
+							src={recipe.image}
 							alt={recipe.name || 'Recipe Image'}
 							fill
 							sizes='(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1199px) calc(50vw - 48px), 552px'

@@ -20,9 +20,9 @@ import { useMemo, useState } from 'react';
 import updateRecipe from '@/app/actions/editRecipe';
 import { fractionToDecimal } from '@/utils/fractionToDecimal';
 import { validateAndCleanRecipeForm } from '@/utils/recipeFormValidation';
-import { DEFAULT_RECIPE_IMAGE, getRecipeImageSrc } from '@/utils/recipeImage';
+import { DEFAULT_RECIPE_IMAGE } from '@/utils/recipeImage';
 import AddIcon from '@mui/icons-material/Add';
-import Image from 'next/image';
+import RecipeImage from './RecipeImage';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import IngredientInputRow from './IngredientInputRow';
@@ -257,9 +257,9 @@ export default function RecipeEditForm({ recipe, categories = [] }) {
 									height: 'auto',
 								},
 							}}>
-							<Image
+							<RecipeImage
 								src={
-									deleteImage ? DEFAULT_RECIPE_IMAGE : getRecipeImageSrc(recipe.image)
+									deleteImage ? DEFAULT_RECIPE_IMAGE : recipe.image
 								}
 								alt={recipe?.name || 'Recipe Image'}
 								width={300}

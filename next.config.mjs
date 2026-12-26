@@ -1,3 +1,4 @@
+import { recipeImageSources } from './utils/recipeImageSources.mjs';
 import 'dotenv/config';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -8,28 +9,12 @@ const nextConfig = {
 	},
 	reactStrictMode: true,
 	images: {
-		remotePatterns: [
-			{
-				protocol: 'https',
-				hostname: 'res.cloudinary.com', // Cloudinary hostname
-				pathname: '/**',
-			},
-			{
-				protocol: 'https',
-				hostname: 'images.immediate.co.uk', // BBC Good Food images
-				pathname: '/**',
-			},
-			{
-				protocol: 'https',
-
-				hostname: 'ichef.bbci.co.uk',
-			},
-			{
-				protocol: 'https',
-				hostname: 'cdn.sanity.io', // ✅ Add this
-				pathname: '/**',
-			},
-		],
+		remotePatterns: recipeImageSources.map(({ hostname, pathPrefix, port }) => ({
+			protocol: 'https',
+			hostname,
+			port,
+			pathname: pathPrefix + '**',
+		})),
 	},
 	async redirects() {
 		return [
